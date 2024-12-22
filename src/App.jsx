@@ -1,46 +1,46 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaDocker, FaGitAlt, FaPython, FaGithub,FaBootstrap,FaVuejs,FaLaravel,FaSymfony,FaUbuntu  , FaLinkedin, FaEnvelope } from 'react-icons/fa';
-import { SiTailwindcss, SiMongodb, SiPostgresql, SiTypescript, SiExpress,SiNestjs ,SiJira  } from 'react-icons/si';
-import {RiNextjsFill } from 'react-icons/ri'
+import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaDocker, FaGitAlt, FaPython, FaGithub, FaBootstrap, FaVuejs, FaLaravel, FaSymfony, FaUbuntu, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { SiTailwindcss, SiMongodb, SiPostgresql, SiTypescript, SiExpress, SiNestjs, SiJira } from 'react-icons/si';
+import { RiNextjsFill } from 'react-icons/ri'
 function App() {
   const [activePage, setActivePage] = useState('home');
   const projects = [
     {
-      name:"Service de communication instantané",
-      description:"Concevoir et développer un service de chat performant, évolutif et sécurisé, avec une architecture client-serveur et un service IAM pour la gestion des identités.",
-      image:"https://images01.nicepage.com/c461c07a441a5d220e8feb1a/a17abde8d83650a582a28432/users-with-speech-bubbles-vector_53876-82250.jpg",
-      github:'https://github.com/hissoune/Service_de_Communication_Backend.git'
+      name: "Service de communication instantané",
+      description: "Concevoir et développer un service de chat performant, évolutif et sécurisé, avec une architecture client-serveur et un service IAM pour la gestion des identités.",
+      image: "https://maghreb.simplonline.co/_next/image?url=https%3A%2F%2Fsimplonline-v3-prod.s3.eu-west-3.amazonaws.com%2Fmedia%2Fimage%2Fpng%2Fdesign-sans-titre-1-671f5e1463df3516901893.png&w=1280&q=75",
+      github: 'https://github.com/hissoune/Service_de_Communication_Backend.git'
     },
     {
-      name:"Service de communication instantané",
-      description:"Concevoir et développer un service de chat performant, évolutif et sécurisé, avec une architecture client-serveur et un service IAM pour la gestion des identités.",
-      image:"https://images01.nicepage.com/c461c07a441a5d220e8feb1a/a17abde8d83650a582a28432/users-with-speech-bubbles-vector_53876-82250.jpg",
-      github:'https://github.com/hissoune/Service_de_Communication_Backend.git'
+      name: "Sportify",
+      description: "Système de gestion des inscriptions à des événements sportifs",
+      image: "https://i.pinimg.com/236x/4c/c6/c6/4cc6c65210c2c618bd24a047d0d7f189.jpg",
+      github: 'https://github.com/hissoune/sportify_backend.git'
     },
     {
-      name:"Service de communication instantané",
-      description:"Concevoir et développer un service de chat performant, évolutif et sécurisé, avec une architecture client-serveur et un service IAM pour la gestion des identités.",
-      image:"https://images01.nicepage.com/c461c07a441a5d220e8feb1a/a17abde8d83650a582a28432/users-with-speech-bubbles-vector_53876-82250.jpg",
-      github:'https://github.com/hissoune/Service_de_Communication_Backend.git'
+      name: "CinéManager",
+      description: "Cette application permettra de gérer les films, les réservations, les salles, les séances et les places disponibles.",
+      image: "https://maghreb.simplonline.co/_next/image?url=https%3A%2F%2Fsimplonline-v3-prod.s3.eu-west-3.amazonaws.com%2Fmedia%2Fimage%2Fpng%2Fcinemanager-66eb48ee2f963980411802.png&w=1280&q=75",
+      github: 'https://github.com/hissoune/CinemaManagementV2.git'
     },
     {
-      name:"Service de communication instantané",
-      description:"Concevoir et développer un service de chat performant, évolutif et sécurisé, avec une architecture client-serveur et un service IAM pour la gestion des identités.",
-      image:"https://images01.nicepage.com/c461c07a441a5d220e8feb1a/a17abde8d83650a582a28432/users-with-speech-bubbles-vector_53876-82250.jpg",
-      github:'https://github.com/hissoune/Service_de_Communication_Backend.git'
+      name: "Cinematy SIRH",
+      description: "Cinematy souhaite moderniser ses processus RH grâce à une application web SIRH",
+      image: "https://maghreb.simplonline.co/_next/image?url=https%3A%2F%2Fsimplonline-v3-prod.s3.eu-west-3.amazonaws.com%2Fmedia%2Fimage%2Fjpg%2Flogiciels-sirh-768x513-6755e6e445e7a553610741.jpg&w=1280&q=75",
+      github: 'https://github.com/hissoune/monorepoEmployee.git'
     },
     {
-      name:"Service de communication instantané",
-      description:"Concevoir et développer un service de chat performant, évolutif et sécurisé, avec une architecture client-serveur et un service IAM pour la gestion des identités.",
-      image:"https://images01.nicepage.com/c461c07a441a5d220e8feb1a/a17abde8d83650a582a28432/users-with-speech-bubbles-vector_53876-82250.jpg",
-      github:'https://github.com/hissoune/Service_de_Communication_Backend.git'
+      name: "DigiMenu",
+      description: "DigiCodes est une start-up spécialisée dans la création de solutions SaaS innovantes et révolutionnaires",
+      image: "https://maghreb.simplonline.co/_next/image?url=https%3A%2F%2Fsimplonline-v3-prod.s3.eu-west-3.amazonaws.com%2Fmedia%2Fimage%2Fpng%2Felectro-maroc-3-65d1f9452d1c3030867618.png&w=1280&q=75",
+      github: 'https://github.com/hissoune/DigiMenu.git'
     },
     {
-      name:"Service de communication instantané",
-      description:"Concevoir et développer un service de chat performant, évolutif et sécurisé, avec une architecture client-serveur et un service IAM pour la gestion des identités.",
-      image:"https://images01.nicepage.com/c461c07a441a5d220e8feb1a/a17abde8d83650a582a28432/users-with-speech-bubbles-vector_53876-82250.jpg",
-      github:'https://github.com/hissoune/Service_de_Communication_Backend.git'
+      name: "habit tracker",
+      description: "MyHabit is a platform designed to help individuals form better habits through accountability and friendly competition. Users can create habit goals, join challenges, and track their progress, either solo or with a team.",
+      image: "https://i.pinimg.com/736x/43/f9/17/43f917a9f6c982325e90737f3f95c4aa.jpg",
+      github: 'https://github.com/hissoune/Cources-management.git'
     }
   ]
   const renderContent = () => {
@@ -111,10 +111,10 @@ function App() {
                   { icon: FaVuejs, label: 'VueJs' },
                   { icon: RiNextjsFill, label: 'NextJs' },
                   { icon: FaLaravel, label: 'Laravel' },
-                  { icon: FaSymfony , label: 'Symfony' },
-                  { icon: SiNestjs , label: 'NestJS' },
-                  { icon: FaUbuntu , label: 'ubuntu' },
-                  { icon: SiJira , label: 'Jira ' },
+                  { icon: FaSymfony, label: 'Symfony' },
+                  { icon: SiNestjs, label: 'NestJS' },
+                  { icon: FaUbuntu, label: 'ubuntu' },
+                  { icon: SiJira, label: 'Jira ' },
                 ].map((skill, index) => (
                   <motion.div
                     key={index}
@@ -127,8 +127,8 @@ function App() {
                       <skill.icon />
                     </div>
                     <p className="text-center text-gray-300 text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl">
-  {skill.label}
-</p>                  </motion.div>
+                      {skill.label}
+                    </p>                  </motion.div>
                 ))}
               </div>
             </motion.div>
@@ -138,17 +138,22 @@ function App() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
             >
-            <h2 className="text-2xl font-semibold mb-4">ÉXPERIENCE</h2>
-           <motion.div>
-            <div className="text-center bg-darkGray border border-gray-700 p-4 rounded-md shadow-sm hover:shadow-lg transition-all transform hover:scale-105">
-            Full-Stack Web Development - Intern at Ecowatt 2024 (2 months)
+              <h2 className="text-2xl font-semibold mb-4">EXPERIENCE</h2>
+              <motion.div>
+                <div className="text-center bg-darkGray border border-gray-700 p-4 rounded-md shadow-sm hover:shadow-lg transition-all transform hover:scale-105">
+                  My journey with YouCode has been a transformative experience that allowed me to develop and refine my skills in web development and problem-solving.
 
-Projects
+                  I started as a beginner, eager to learn the foundations of programming and web development. Through hands-on training and collaboration with peers, I quickly gained proficiency in front-end and back-end technologies, including JavaScript, Laravel, React.js, and Node.js.
 
-Reservation and Payment Platform: A specialized tool for the solar energy sector. (Laravel - ReactJs)
-E-Shop: A consultation and installation service platform for solar energy projects, showcasing completed projects and their locations.
-              </div>
-           </motion.div>
+                  One of the highlights of my journey was working on real-world projects, such as:
+
+                  A reservation and payment platform tailored to the solar energy sector, built with Laravel and React.js.
+                  An e-commerce platform for solar energy installations, showcasing project accomplishments and their geographical reach.
+                  During my time at YouCode, I also developed essential soft skills, including teamwork, effective communication, and adaptability. The environment encouraged me to tackle challenges with creativity and precision, preparing me for the fast-paced tech industry.
+
+                  YouCode wasn’t just a training program; it was the launchpad for my career in tech, shaping me into a confident and capable fullstack developer ready to take on new opportunities.
+                </div>
+              </motion.div>
 
 
             </motion.div>
@@ -164,7 +169,7 @@ E-Shop: A consultation and installation service platform for solar energy projec
             exit={{ opacity: 0, y: 50 }}
             className="min-h-screen bg-darkGreen text-white py-20 text-center "
           >
-          
+
             <motion.h2
               className="text-4xl font-semibold mb-6 text-green-500"
               initial={{ opacity: 0 }}
@@ -188,7 +193,7 @@ E-Shop: A consultation and installation service platform for solar energy projec
                       <div class="mt-4 text-green-600 text-center">
                         <h1 class="text-xl font-bold">{project.name}</h1>
                         <p class="mt-4 text-gray-600">{project.description}</p>
-                        <a href={project.github} className="w-80   "><FaGithub  /></a>
+                        <a href={project.github} className="w-80   "><FaGithub /></a>
                       </div>
                     </div>
                   </div>

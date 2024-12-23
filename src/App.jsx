@@ -5,6 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "tailwindcss/tailwind.css";
 import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaDocker, FaGitAlt, FaPython, FaGithub, FaBootstrap, FaVuejs, FaLaravel, FaSymfony, FaUbuntu, FaLinkedin, FaEnvelope, FaPhone } from 'react-icons/fa';
 import { SiTailwindcss, SiMongodb, SiPostgresql, SiTypescript, SiExpress, SiNestjs, SiJira } from 'react-icons/si';
+import { AiOutlineHome, AiOutlineProject, AiOutlineUser, AiOutlineBulb, AiOutlineMail } from "react-icons/ai";
+
 // Register GSAP Plugins
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,29 +53,85 @@ const App = () => {
     <div className="font-sans bg-gray-900 text-white min-h-screen">
       {/* Navbar */}
       <motion.nav
-        className="flex justify-between items-center px-10  fixed w-full top-0 bg-gray-800 shadow-lg z-50"
+        className="flex justify-between items-center px-10 py-2 fixed w-full top-0 bg-gray-800 shadow-lg z-50"
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
       >
-        <div className="text-2xl font-bold text-indigo-400"><div className="w-24 h-24"><img className="w-full h-full" src="./khalid-hissoune-high-resolution-logo-transparent.png" alt="" /></div></div>
-        <ul className="flex space-x-8 text-lg">
-          <li className="hover:text-indigo-400 transition-colors duration-300 cursor-pointer">
-            <a href="#home">Home</a>
+        <div className="group w-24 h-20 relative ">
+          <div className="w-full h-full transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12">
+            <img
+              className="w-full h-full"
+              src="./khalid-hissoune-high-resolution-logo-transparent.png"
+              alt="Khalid Hissoune Logo"
+            />
+          </div>
+          <div
+            className="absolute inset-0 rounded-full border-4 border-indigo-400 group-hover:border-purple-400 transition-colors duration-500"
+          ></div>
+        </div>
+        <ul className="flex space-x-8 text-lg font-semibold">
+          {/* Home */}
+          <li className="relative group flex items-center">
+            <a
+              href="#home"
+              className="flex items-center gap-2 transition-transform duration-300 hover:scale-105"
+            >
+              <AiOutlineHome className="text-indigo-400 group-hover:animate-bounce text-2xl" />
+              Home
+            </a>
+            <span className="absolute left-0 bottom-[-2px] w-0 h-[2px] bg-gradient-to-r from-indigo-400 to-purple-400 transition-all duration-300 group-hover:w-full"></span>
           </li>
-          <li className="hover:text-indigo-400 transition-colors duration-300 cursor-pointer">
-            <a href="#projects">Projects</a>
+
+          {/* Projects */}
+          <li className="relative group flex items-center">
+            <a
+              href="#projects"
+              className="flex items-center gap-2 transition-transform duration-300 hover:scale-105"
+            >
+              <AiOutlineProject className="text-indigo-400 group-hover:animate-spin text-2xl" />
+              Projects
+            </a>
+            <span className="absolute left-0 bottom-[-2px] w-0 h-[2px] bg-gradient-to-r from-indigo-400 to-purple-400 transition-all duration-300 group-hover:w-full"></span>
           </li>
-          <li className="hover:text-indigo-400 transition-colors duration-300 cursor-pointer">
-            <a href="#about">About</a>
+
+          {/* About */}
+          <li className="relative group flex items-center">
+            <a
+              href="#about"
+              className="flex items-center gap-2 transition-transform duration-300 hover:scale-105"
+            >
+              <AiOutlineUser className="text-indigo-400 group-hover:animate-pulse text-2xl" />
+              About
+            </a>
+            <span className="absolute left-0 bottom-[-2px] w-0 h-[2px] bg-gradient-to-r from-indigo-400 to-purple-400 transition-all duration-300 group-hover:w-full"></span>
           </li>
-          <li className="hover:text-indigo-400 transition-colors duration-300 cursor-pointer">
-            <a href="#skills">Skills</a>
+
+          {/* Skills */}
+          <li className="relative group flex items-center">
+            <a
+              href="#skills"
+              className="flex items-center gap-2 transition-transform duration-300 hover:scale-105"
+            >
+              <AiOutlineBulb className="text-indigo-400 group-hover:animate-ping text-2xl" />
+              Skills
+            </a>
+            <span className="absolute left-0 bottom-[-2px] w-0 h-[2px] bg-gradient-to-r from-indigo-400 to-purple-400 transition-all duration-300 group-hover:w-full"></span>
           </li>
-          <li className="hover:text-indigo-400 transition-colors duration-300 cursor-pointer">
-            <a href="#contact">Contact</a>
+
+          {/* Contact */}
+          <li className="relative group flex items-center">
+            <a
+              href="#contact"
+              className="flex items-center gap-2 transition-transform duration-300 hover:scale-105"
+            >
+              <AiOutlineMail className="text-indigo-400 group-hover:animate-wiggle text-2xl" />
+              Contact
+            </a>
+            <span className="absolute left-0 bottom-[-2px] w-0 h-[2px] bg-gradient-to-r from-indigo-400 to-purple-400 transition-all duration-300 group-hover:w-full"></span>
           </li>
         </ul>
+
       </motion.nav>
 
       {/* Hero Section */}
@@ -121,11 +179,11 @@ const App = () => {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {projects
-              
+
               .map((project, index) => (
                 <motion.div
                   key={index}
-                  className="bg-gray-800 rounded-lg overflow-hidden shadow-lg hover:scale-105 transition-transform duration-300"
+                  className="bg-gray-800 rounded-lg overflow-hidden shadow-lg hover:scale-105  border border-gray-700 hover:border-indigo-400   transition-transform duration-300"
                   whileHover={{ scale: 1.05 }}
                 >
                   <div
@@ -136,10 +194,10 @@ const App = () => {
                   ></div>
                   <div className="p-5">
                     <h3 className="text-xl font-bold text-indigo-400">
-                       {project.name}
+                      {project.name}
                     </h3>
                     <p className="text-gray-400 mt-2">
-                     {project.description}
+                      {project.description}
                     </p>
                     <a
                       href={`${project.github}`}
@@ -181,35 +239,8 @@ const App = () => {
         </div>
       </section>
 
-     {/* Experience Section */}
-<section id="experience" className="py-32 bg-gray-800">
-  <div className="container mx-auto px-10 text-center">
-    <motion.h2
-      className="text-4xl font-bold text-indigo-400 mb-10"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.5, duration: 1 }}
-    >
-      Experience
-    </motion.h2>
-    <div className="bg-gray-700 p-8 rounded-lg shadow-lg">
-      <h3 className="text-2xl font-bold text-indigo-400 mb-4">Fullstack Web Development Intern - Ecowatt (2024, 2 months)</h3>
-      <h4 className="text-xl font-semibold text-gray-300 mb-2">Projects:</h4>
-      <ul className="list-disc pl-5 text-gray-400">
-        <li>
-          <strong>E-Shop:</strong> Specialized tools for solar energy, built with Laravel and ReactJs.
-        </li>
-        <li>
-          <strong>ABC-Solotrions:</strong> A consultation and installation service for solar energy projects, showcasing completed works and their locations.
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-
-      {/* Skills Section */}
-      <section id="skills" className="py-32 bg-gray-900">
+      {/* Experience Section */}
+      <section id="experience" className="py-32 bg-gray-800">
         <div className="container mx-auto px-10 text-center">
           <motion.h2
             className="text-4xl font-bold text-indigo-400 mb-10"
@@ -217,21 +248,83 @@ const App = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            My Skills
+            Experience
           </motion.h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-3xl">
-            {[FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaDocker, FaGitAlt, FaPython, FaGithub, FaBootstrap, FaVuejs, FaLaravel, FaSymfony, FaUbuntu, FaLinkedin, FaEnvelope, SiTailwindcss, SiMongodb, SiPostgresql, SiTypescript, SiExpress, SiNestjs, SiJira].map((Icon, index) => (
-              <motion.div
-                key={index}
-                className="text-indigo-400 hover:text-indigo-600 transition duration-300 border-spacing-0"
-                whileHover={{ scale: 1.2 }}
-              >
-                <Icon />
-              </motion.div>
-            ))}
+          <div className="bg-gray-700 p-8 rounded-lg shadow-lg">
+            <h3 className="text-2xl font-bold text-indigo-400 mb-4">Fullstack Web Development Intern - Ecowatt (2024, 2 months)</h3>
+            <h4 className="text-xl font-semibold text-gray-300 mb-2">Projects:</h4>
+            <ul className="list-disc pl-5 text-gray-400">
+              <li>
+                <strong>E-Shop:</strong> Specialized tools for solar energy, built with Laravel and ReactJs.
+              </li>
+              <li>
+                <strong>ABC-Solotrions:</strong> A consultation and installation service for solar energy projects, showcasing completed works and their locations.
+              </li>
+            </ul>
           </div>
         </div>
       </section>
+
+
+      {/* Skills Section */}
+      <section id="skills" className="py-32 bg-gray-900">
+  <div className="container mx-auto px-10 text-center">
+    {/* Section Heading */}
+    <motion.h2
+      className="text-4xl font-bold text-indigo-400 mb-10"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.5, duration: 1 }}
+    >
+      My Skills
+    </motion.h2>
+
+    {/* Skills Grid */}
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+      {[
+        { Icon: FaHtml5, label: "HTML5" },
+        { Icon: FaCss3Alt, label: "CSS3" },
+        { Icon: FaJs, label: "JavaScript" },
+        { Icon: FaReact, label: "React" },
+        { Icon: FaNodeJs, label: "Node.js" },
+        { Icon: FaDocker, label: "Docker" },
+        { Icon: FaGitAlt, label: "Git" },
+        { Icon: FaPython, label: "Python" },
+        { Icon: FaGithub, label: "GitHub" },
+        { Icon: FaBootstrap, label: "Bootstrap" },
+        { Icon: FaVuejs, label: "Vue.js" },
+        { Icon: FaLaravel, label: "Laravel" },
+        { Icon: FaSymfony, label: "Symfony" },
+        { Icon: FaUbuntu, label: "Ubuntu" },
+        { Icon: FaLinkedin, label: "LinkedIn" },
+        { Icon: SiTailwindcss, label: "Tailwind CSS" },
+        { Icon: SiMongodb, label: "MongoDB" },
+        { Icon: SiPostgresql, label: "PostgreSQL" },
+        { Icon: SiTypescript, label: "TypeScript" },
+        { Icon: SiExpress, label: "Express.js" },
+        { Icon: SiNestjs, label: "NestJS" },
+        { Icon: SiJira, label: "Jira" },
+      ].map(({ Icon, label }, index) => (
+        <motion.div
+          key={index}
+          className="group flex flex-col items-center justify-center p-5 bg-gray-800 rounded-xl border border-gray-700 hover:border-indigo-400 transition-all duration-300"
+          whileHover={{ scale: 1.1 }}
+        >
+          {/* Skill Icon */}
+          <div className="text-indigo-400 group-hover:text-indigo-600 transition-colors duration-300 text-4xl">
+            <Icon />
+          </div>
+
+          {/* Skill Label */}
+          <span className="mt-3 text-sm text-gray-300 group-hover:text-white font-medium transition-colors duration-300">
+            {label}
+          </span>
+        </motion.div>
+      ))}
+    </div>
+  </div>
+</section>
+
 
       {/* Contact Section */}
       <section id="contact" className="py-32 bg-gray-900">

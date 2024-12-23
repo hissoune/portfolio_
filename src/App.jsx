@@ -3,9 +3,10 @@ import { motion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "tailwindcss/tailwind.css";
-import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaDocker, FaGitAlt, FaPython, FaGithub, FaBootstrap, FaVuejs, FaLaravel, FaSymfony, FaUbuntu, FaLinkedin, FaEnvelope, FaPhone } from 'react-icons/fa';
-import { SiTailwindcss, SiMongodb, SiPostgresql, SiTypescript, SiExpress, SiNestjs, SiJira } from 'react-icons/si';
+import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaDocker, FaGitAlt, FaPython, FaGithub, FaBootstrap, FaVuejs, FaLaravel, FaSymfony, FaUbuntu, FaLinkedin, FaEnvelope, FaPhone, FaPhp } from 'react-icons/fa';
+import { SiTailwindcss, SiMongodb, SiPostgresql, SiTypescript, SiExpress, SiNestjs, SiJira,SiMysql  } from 'react-icons/si';
 import { AiOutlineHome, AiOutlineProject, AiOutlineUser, AiOutlineBulb, AiOutlineMail } from "react-icons/ai";
+import { RiNextjsFill } from "react-icons/ri";
 
 // Register GSAP Plugins
 gsap.registerPlugin(ScrollTrigger);
@@ -348,25 +349,27 @@ const App = () => {
             {[
               { Icon: FaHtml5, label: "HTML5" },
               { Icon: FaCss3Alt, label: "CSS3" },
-              { Icon: FaJs, label: "JavaScript" },
-              { Icon: FaReact, label: "React" },
-              { Icon: FaNodeJs, label: "Node.js" },
-              { Icon: FaDocker, label: "Docker" },
-              { Icon: FaGitAlt, label: "Git" },
-              { Icon: FaPython, label: "Python" },
-              { Icon: FaGithub, label: "GitHub" },
               { Icon: FaBootstrap, label: "Bootstrap" },
-              { Icon: FaVuejs, label: "Vue.js" },
+              { Icon: SiTailwindcss, label: "Tailwind CSS" },
+              { Icon: FaJs, label: "JavaScript" },
+              { Icon: FaPhp , label: "php" },
               { Icon: FaLaravel, label: "Laravel" },
               { Icon: FaSymfony, label: "Symfony" },
-              { Icon: FaUbuntu, label: "Ubuntu" },
-              { Icon: FaLinkedin, label: "LinkedIn" },
-              { Icon: SiTailwindcss, label: "Tailwind CSS" },
-              { Icon: SiMongodb, label: "MongoDB" },
-              { Icon: SiPostgresql, label: "PostgreSQL" },
+              { Icon: FaNodeJs, label: "Node.js" },
+              { Icon: FaReact, label: "React" },
+              { Icon: FaVuejs, label: "Vue.js" },
               { Icon: SiTypescript, label: "TypeScript" },
               { Icon: SiExpress, label: "Express.js" },
               { Icon: SiNestjs, label: "NestJS" },
+              { Icon: RiNextjsFill, label: "NextJS" },
+              { Icon: FaGitAlt, label: "Git" },
+              { Icon: FaGithub, label: "GitHub" },
+              { Icon: FaUbuntu, label: "Ubuntu" },
+              { Icon: FaDocker, label: "Docker" },
+              { Icon: FaPython, label: "Python" },
+              { Icon: SiMongodb, label: "MongoDB" },
+              { Icon: SiPostgresql, label: "PostgreSQL" },
+              { Icon: SiMysql , label: "MySQL " },
               { Icon: SiJira, label: "Jira" },
             ].map(({ Icon, label }, index) => (
               <motion.div

@@ -1,10 +1,14 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaDocker, FaGitAlt, FaPython, FaGithub, FaBootstrap, FaVuejs, FaLaravel, FaSymfony, FaUbuntu, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import React from "react";
+import { motion } from "framer-motion";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import "tailwindcss/tailwind.css";
+import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaDocker, FaGitAlt, FaPython, FaGithub, FaBootstrap, FaVuejs, FaLaravel, FaSymfony, FaUbuntu, FaLinkedin, FaEnvelope, FaPhone } from 'react-icons/fa';
 import { SiTailwindcss, SiMongodb, SiPostgresql, SiTypescript, SiExpress, SiNestjs, SiJira } from 'react-icons/si';
-import { RiNextjsFill } from 'react-icons/ri'
-function App() {
-  const [activePage, setActivePage] = useState('home');
+// Register GSAP Plugins
+gsap.registerPlugin(ScrollTrigger);
+
+const App = () => {
   const projects = [
     {
       name: "Service de communication instantané",
@@ -43,257 +47,254 @@ function App() {
       github: 'https://github.com/hissoune/Cources-management.git'
     }
   ]
-  const renderContent = () => {
-    switch (activePage) {
-      case 'home':
-        return (
-          <motion.div
-            key="home"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 50 }}
-            className="min-h-screen bg-darkGreen text-white text-center flex flex-col justify-center items-center px-6"
-          >
-            <motion.div
-              className="flex items-center justify-center mb-6"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3 }}
-            >
-              <img
-                src="https://i.pinimg.com/236x/58/94/28/589428fe3cc9319a686ed3767eb7ea5c.jpg" // Add your photo here
-                alt="Khalid Hissoune"
-                className="rounded-full w-24 h-24 object-cover mr-4"
-              />
-              <motion.h1
-                className="text-4xl font-semibold text-white"
-                initial={{ scale: 0.8 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.5 }}
-              >
-                Hi, I&apos;m Khalid Hissoune
-              </motion.h1>
-            </motion.div>
+  return (
+    <div className="font-sans bg-gray-900 text-white min-h-screen">
+      {/* Navbar */}
+      <motion.nav
+        className="flex justify-between items-center px-10  fixed w-full top-0 bg-gray-800 shadow-lg z-50"
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <div className="text-2xl font-bold text-indigo-400"><div className="w-24 h-24"><img className="w-full h-full" src="./khalid-hissoune-high-resolution-logo-transparent.png" alt="" /></div></div>
+        <ul className="flex space-x-8 text-lg">
+          <li className="hover:text-indigo-400 transition-colors duration-300 cursor-pointer">
+            <a href="#home">Home</a>
+          </li>
+          <li className="hover:text-indigo-400 transition-colors duration-300 cursor-pointer">
+            <a href="#projects">Projects</a>
+          </li>
+          <li className="hover:text-indigo-400 transition-colors duration-300 cursor-pointer">
+            <a href="#about">About</a>
+          </li>
+          <li className="hover:text-indigo-400 transition-colors duration-300 cursor-pointer">
+            <a href="#skills">Skills</a>
+          </li>
+          <li className="hover:text-indigo-400 transition-colors duration-300 cursor-pointer">
+            <a href="#contact">Contact</a>
+          </li>
+        </ul>
+      </motion.nav>
 
-            <motion.p
-              className="text-lg max-w-3xl mx-auto mb-8 font-light"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3 }}
-            >
-              A passionate full-stack web developer focused on creating meaningful digital experiences.
-            </motion.p>
+      {/* Hero Section */}
+      <section
+        id="home"
+        className="h-[50vh] md:h-[50vh] flex flex-col justify-center items-center text-center bg-cover bg-hero-pattern"
+        style={{
+          backgroundImage: "linear-gradient(rgba(80, 110, 130, 0.5), rgba(0, 0, 0, 0.1)), url('https://earthsky.org/upl/2023/01/Jeremy-Likness_Hyades-and-Pleiades-with-Mars_Monroe-WA_2023-jan-08-800x589.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <motion.h1
+          className="text-5xl md:text-7xl font-bold text-indigo-400"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1 }}
+        >
+          Welcome to My Portfolio
+        </motion.h1>
+        <motion.p
+          className="text-lg md:text-2xl mt-4 text-gray-300"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 1 }}
+        >
+          A Developer Passionate About Building the Future
+        </motion.p>
+        <motion.a
+          href="#projects"
+          className="mt-8 bg-indigo-500 text-white py-3 px-6 rounded-full shadow-lg hover:bg-indigo-600 transition duration-300"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 1, duration: 0.5 }}
+        >
+          Explore My Work
+        </motion.a>
+      </section>
 
-            <motion.div
-              className="mb-12"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-            >
-              <h2 className="text-2xl font-semibold mb-4">CORE SKILLS</h2>
-              <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-6 justify-center">
-                {[
-                  { icon: FaHtml5, label: 'HTML5' },
-                  { icon: FaCss3Alt, label: 'CSS3' },
-                  { icon: FaJs, label: 'JavaScript' },
-                  { icon: FaReact, label: 'React' },
-                  { icon: FaNodeJs, label: 'Node.js' },
-                  { icon: SiMongodb, label: 'MongoDB' },
-                  { icon: FaDocker, label: 'Docker' },
-                  { icon: FaGitAlt, label: 'Git' },
-                  { icon: SiTailwindcss, label: 'Tailwind CSS' },
-                  { icon: SiTypescript, label: 'TypeScript' },
-                  { icon: FaPython, label: 'Python' },
-                  { icon: SiPostgresql, label: 'PostgreSQL' },
-                  { icon: FaGithub, label: 'GitHub' },
-                  { icon: SiExpress, label: 'Express.js' },
-                  { icon: FaBootstrap, label: 'Bootstrap' },
-                  { icon: FaVuejs, label: 'VueJs' },
-                  { icon: RiNextjsFill, label: 'NextJs' },
-                  { icon: FaLaravel, label: 'Laravel' },
-                  { icon: FaSymfony, label: 'Symfony' },
-                  { icon: SiNestjs, label: 'NestJS' },
-                  { icon: FaUbuntu, label: 'ubuntu' },
-                  { icon: SiJira, label: 'Jira ' },
-                ].map((skill, index) => (
-                  <motion.div
-                    key={index}
-                    className="text-center bg-darkGray border border-gray-700 p-4 rounded-md shadow-sm hover:shadow-lg transition-all transform hover:scale-105"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: index * 0.05, duration: 0.3 }}
-                  >
-                    <div className="text-4xl text-green-500 mb-2">
-                      <skill.icon />
-                    </div>
-                    <p className="text-center text-gray-300 text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl">
-                      {skill.label}
-                    </p>                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-            <motion.div
-              className="mb-12"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6 }}
-            >
-              <h2 className="text-2xl font-semibold mb-4">EXPERIENCE</h2>
-              <motion.div>
-                <div className="text-center bg-darkGray border border-gray-700 p-4 rounded-md shadow-sm hover:shadow-lg transition-all transform hover:scale-105">
-                  My journey with YouCode has been a transformative experience that allowed me to develop and refine my skills in web development and problem-solving.
-
-                  I started as a beginner, eager to learn the foundations of programming and web development. Through hands-on training and collaboration with peers, I quickly gained proficiency in front-end and back-end technologies, including JavaScript, Laravel, React.js, and Node.js.
-
-                  One of the highlights of my journey was working on real-world projects, such as:
-
-                  A reservation and payment platform tailored to the solar energy sector, built with Laravel and React.js.
-                  An e-commerce platform for solar energy installations, showcasing project accomplishments and their geographical reach.
-                  During my time at YouCode, I also developed essential soft skills, including teamwork, effective communication, and adaptability. The environment encouraged me to tackle challenges with creativity and precision, preparing me for the fast-paced tech industry.
-
-                  YouCode wasn’t just a training program; it was the launchpad for my career in tech, shaping me into a confident and capable fullstack developer ready to take on new opportunities.
-                </div>
-              </motion.div>
-
-
-            </motion.div>
-          </motion.div>
-        );
-
-      case 'projects':
-        return (
-          <motion.div
-            key="projects"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 50 }}
-            className="min-h-screen bg-darkGreen text-white py-20 text-center "
-          >
-
-            <motion.h2
-              className="text-4xl font-semibold mb-6 text-green-500"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-            >
-              Projects
-            </motion.h2>
-            <div className="grid grid-cols-1  sm:grid-cols-2 lg:grid-cols-3 px-10">
-              {projects.map((project, index) => (
+      {/* Projects Section */}
+      <section id="projects" className="py-32 bg-gray-900">
+        <div className="container mx-auto px-10">
+          <h2 className="text-4xl font-bold text-center text-indigo-400 mb-10 ">
+            My Projects
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {projects
+              
+              .map((project, index) => (
                 <motion.div
                   key={index}
-                  className=" rounded-lg shadow-md flex justify-center"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: index * 0.1, duration: 0.3 }}
+                  className="bg-gray-800 rounded-lg overflow-hidden shadow-lg hover:scale-105 transition-transform duration-300"
+                  whileHover={{ scale: 1.05 }}
                 >
-                  <div class="mt-16 py-4 px-4 bg-whit w-72 bg-white rounded-xl shadow-lg hover:shadow-xl transform hover:scale-110 transition duration-500 mx-auto md:mx-0">
-                    <div class="w-sm">
-                      <img class="w-64" src={project.image} alt="" />
-                      <div class="mt-4 text-green-600 text-center">
-                        <h1 class="text-xl font-bold">{project.name}</h1>
-                        <p class="mt-4 text-gray-600">{project.description}</p>
-                        <a href={project.github} className="w-80   "><FaGithub /></a>
-                      </div>
-                    </div>
+                  <div
+                    className="h-40 bg-cover bg-center"
+                    style={{
+                      backgroundImage: `url(${project.image})`,
+                    }}
+                  ></div>
+                  <div className="p-5">
+                    <h3 className="text-xl font-bold text-indigo-400">
+                       {project.name}
+                    </h3>
+                    <p className="text-gray-400 mt-2">
+                     {project.description}
+                    </p>
+                    <a
+                      href={`${project.github}`}
+                      className="text-indigo-400 mt-4 block hover:underline"
+                    >
+                      View Github
+                    </a>
                   </div>
                 </motion.div>
               ))}
-            </div>
-          </motion.div>
-        );
+          </div>
+        </div>
+      </section>
 
-      case 'contact':
-        return (
-          <motion.div
-            key="contact"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 50 }}
-            className="min-h-screen bg-darkGreen text-white py-20 text-center"
-          >
-            <motion.h2
-              className="text-4xl font-semibold mb-6 text-green-500"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-            >
-              Contact Me
-            </motion.h2>
-            <form className="max-w-md mx-auto bg-darkGray p-6 rounded-lg shadow-md">
-              <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-300 mb-2">Your Name</label>
-                <input
-                  type="text"
-                  placeholder="Enter your name"
-                  className="w-full p-3 border border-gray-700 rounded-md focus:ring focus:ring-green-200"
-                />
-              </div>
-              <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-300 mb-2">Your Email</label>
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="w-full p-3 border border-gray-700 rounded-md focus:ring focus:ring-green-200"
-                />
-              </div>
-              <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-300 mb-2">Message</label>
-                <textarea
-                  placeholder="Write your message"
-                  className="w-full p-3 border border-gray-700 rounded-md focus:ring focus:ring-green-200"
-                ></textarea>
-              </div>
-              <button type="submit" className="w-full p-3 bg-green-600 text-white font-semibold rounded-md">
-                Send Message
-              </button>
-            </form>
-          </motion.div>
-        );
-
-      default:
-        return null;
-    }
-  };
-
-  return (
-    <div className="font-sans bg-black text-white min-h-screen">
-      <header className="bg-darkGray p-6">
-        <nav className="flex justify-between items-center">
-          <motion.div
-            className="text-xl font-semibold text-green-500 cursor-pointer"
-            onClick={() => setActivePage('home')}
+      {/* About Section */}
+      <section id="about" className="py-32 bg-gray-800">
+        <div className="container mx-auto px-10 text-center">
+          <motion.h2
+            className="text-4xl font-bold text-indigo-400 mb-10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.1 }}
+            transition={{ delay: 0.5, duration: 1 }}
           >
-            Khalid Hissoune
-          </motion.div>
-          <div className="flex space-x-6">
-            <motion.div
-              className="text-lg cursor-pointer hover:text-green-500"
-              onClick={() => setActivePage('projects')}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3 }}
-            >
-              Projects
-            </motion.div>
-            <motion.div
-              className="text-lg cursor-pointer hover:text-green-500"
-              onClick={() => setActivePage('contact')}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-            >
-              Contact
-            </motion.div>
+            About Me
+          </motion.h2>
+          <motion.img
+            src="./143531795.jpg"
+            alt="Khalid"
+            className="rounded-full mx-auto mb-6"
+            initial={{ scale: 0.5 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.5 }}
+          />
+          <p className="text-lg text-gray-300">
+            Hi! I'm Khalid, a passionate developer with experience in creating
+            user-friendly web applications. I specialize in React, Node.js,
+            MongoDB, and modern web technologies. Here's a bit of my story: "I believe that the future of development lies in using the right tools to solve the problems of tomorrow. My passion for code has led me to continuously learn and evolve, and I am excited about the opportunity to make a difference in the world through technology."
+          </p>
+        </div>
+      </section>
+
+     {/* Experience Section */}
+<section id="experience" className="py-32 bg-gray-800">
+  <div className="container mx-auto px-10 text-center">
+    <motion.h2
+      className="text-4xl font-bold text-indigo-400 mb-10"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.5, duration: 1 }}
+    >
+      Experience
+    </motion.h2>
+    <div className="bg-gray-700 p-8 rounded-lg shadow-lg">
+      <h3 className="text-2xl font-bold text-indigo-400 mb-4">Fullstack Web Development Intern - Ecowatt (2024, 2 months)</h3>
+      <h4 className="text-xl font-semibold text-gray-300 mb-2">Projects:</h4>
+      <ul className="list-disc pl-5 text-gray-400">
+        <li>
+          <strong>E-Shop:</strong> Specialized tools for solar energy, built with Laravel and ReactJs.
+        </li>
+        <li>
+          <strong>ABC-Solotrions:</strong> A consultation and installation service for solar energy projects, showcasing completed works and their locations.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+      {/* Skills Section */}
+      <section id="skills" className="py-32 bg-gray-900">
+        <div className="container mx-auto px-10 text-center">
+          <motion.h2
+            className="text-4xl font-bold text-indigo-400 mb-10"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5, duration: 1 }}
+          >
+            My Skills
+          </motion.h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-3xl">
+            {[FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs, FaDocker, FaGitAlt, FaPython, FaGithub, FaBootstrap, FaVuejs, FaLaravel, FaSymfony, FaUbuntu, FaLinkedin, FaEnvelope, SiTailwindcss, SiMongodb, SiPostgresql, SiTypescript, SiExpress, SiNestjs, SiJira].map((Icon, index) => (
+              <motion.div
+                key={index}
+                className="text-indigo-400 hover:text-indigo-600 transition duration-300 border-spacing-0"
+                whileHover={{ scale: 1.2 }}
+              >
+                <Icon />
+              </motion.div>
+            ))}
           </div>
-        </nav>
-      </header>
-      {renderContent()}
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-32 bg-gray-900">
+        <div className="container mx-auto px-10">
+          <h2 className="text-4xl font-bold text-center text-indigo-400 mb-10 ">
+            Contact Me
+          </h2>
+          <form className="max-w-lg mx-auto">
+            <input
+              type="text"
+              placeholder="Your Name"
+              className="w-full p-3 mb-4 bg-gray-800 text-white rounded-md"
+            />
+            <input
+              type="email"
+              placeholder="Your Email"
+              className="w-full p-3 mb-4 bg-gray-800 text-white rounded-md"
+            />
+            <textarea
+              placeholder="Your Message"
+              rows="5"
+              className="w-full p-3 mb-4 bg-gray-800 text-white rounded-md"
+            ></textarea>
+            <button
+              type="submit"
+              className="w-full bg-indigo-500 py-3 rounded-md text-white hover:bg-indigo-600 transition duration-300"
+            >
+              Send Message
+            </button>
+          </form>
+          <div className="flex justify-center mt-6 text-2xl text-gray-400">
+            <a
+              href="https://github.com/hissoune"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mx-4 hover:text-indigo-400"
+            >
+              <FaGithub />
+            </a>
+            <a
+              href="https://www.linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mx-4 hover:text-indigo-400"
+            >
+              <FaLinkedin />
+            </a>
+            <a href="mailto:your-email@example.com" className="mx-4 hover:text-indigo-400">
+              <FaEnvelope />
+            </a>
+            <a href="tel:+123456789" className="mx-4 hover:text-indigo-400">
+              <FaPhone />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-5 bg-gray-800 text-center text-gray-500">
+        © 2024 Khalid Hissoune. All rights reserved.
+      </footer>
     </div>
   );
-}
+};
 
 export default App;
